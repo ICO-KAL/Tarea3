@@ -1,0 +1,18 @@
+{
+  "collections": {
+    "items": {
+      "fields": [
+        { "name": "nombre", "type": "string", "required": true, "minLength": 2, "maxLength": 100 },
+        { "name": "descripcion", "type": "string", "required": false, "maxLength": 500 }
+      ]
+    },
+    "usuarios": {
+      "fields": [
+        { "name": "nombre", "type": "string", "required": true, "minLength": 2, "maxLength": 100 },
+        { "name": "email", "type": "string", "required": true, "unique": true, "maxLength": 150 },
+        { "name": "edad", "type": "number", "required": false, "min": 0, "max": 150 },
+        { "name": "activo", "type": "boolean", "required": false }
+      ]
+    }
+  }
+}
