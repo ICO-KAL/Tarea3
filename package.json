@@ -1,10 +1,11 @@
 {
-  "name": "tarea3-workspace",
-  "private": true,
+  "name": "tarea3-cli",
+  "version": "1.0.0",
+  "description": "Aplicación de consola con base de datos JSON (sin iconos)",
+  "main": "src/index.js",
+  "license": "MIT",
   "scripts": {
-    "install": "npm --prefix asignacion_3 install",
-    "start": "npm --prefix asignacion_3 start",
-    "dev": "npm --prefix asignacion_3 run dev",
-    "show-data": "npm --prefix asignacion_3 run show-data"
+    "start": "node src/index.js",
+    "cli": "node src/index.js --help"
   }
 }
