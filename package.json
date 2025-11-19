@@ -1,0 +1,10 @@
+{
+  "name": "tarea3-workspace",
+  "private": true,
+  "scripts": {
+    "install": "npm --prefix asignacion_3 install",
+    "start": "npm --prefix asignacion_3 start",
+    "dev": "npm --prefix asignacion_3 run dev",
+    "show-data": "npm --prefix asignacion_3 run show-data"
+  }
+}

@@ -1,0 +1,166 @@
+==============================================
+EJEMPLOS DE USO - API CRUD
+==============================================
+
+1. INICIAR EL SERVIDOR
+----------------------
+cd asignacion_3
+npm install
+npm start
+
+El servidor iniciará con datos de ejemplo automáticamente.
+
+
+2. PROBAR LA BASE DE DATOS (SIN SERVIDOR)
+-----------------------------------------
+cd asignacion_3
+npm test
+
+Esto ejecutará el script de prueba que:
+- Inicializa datos
+- Lista items
+- Agrega nuevos items
+- Actualiza items
+- Elimina items
+- Muestra estadísticas
+
+
+3. USAR LA API CON CURL (Powershell)
+------------------------------------
+
+# Obtener todos los items
+Invoke-RestMethod -Uri "http://localhost:3000/api/items" -Method Get
+
+# Obtener un item específico (ID 1)
+Invoke-RestMethod -Uri "http://localhost:3000/api/items/1" -Method Get
+
+# Crear un nuevo item
+$body = @{
+    nombre = "Nuevo Producto"
+    descripcion = "Descripción del producto"
+    precio = 199.99
+    categoria = "Categoría"
+} | ConvertTo-Json
+
+Invoke-RestMethod -Uri "http://localhost:3000/api/items" -Method Post -Body $body -ContentType "application/json"
+
+# Actualizar un item (ID 1)
+$body = @{
+    precio = 299.99
+    descripcion = "Descripción actualizada"
+} | ConvertTo-Json
+
+Invoke-RestMethod -Uri "http://localhost:3000/api/items/1" -Method Put -Body $body -ContentType "application/json"
+
+# Eliminar un item (ID 2)
+Invoke-RestMethod -Uri "http://localhost:3000/api/items/2" -Method Delete
+
+
+4. USAR LA API CON NAVEGADOR
+----------------------------
+
+Abre tu navegador en:
+
+- Ver todos los items:
+  http://localhost:3000/api/items
+
+- Ver item específico:
+  http://localhost:3000/api/items/1
+
+- Ver documentación:
+  http://localhost:3000/api/docs
+
+- Ver estadísticas:
+  http://localhost:3000/api/stats
+
+
+5. USAR LA API CON POSTMAN
+--------------------------
+
+GET    http://localhost:3000/api/items
+GET    http://localhost:3000/api/items/1
+POST   http://localhost:3000/api/items
+PUT    http://localhost:3000/api/items/1
+DELETE http://localhost:3000/api/items/1
+
+Body para POST (JSON):
+{
+  "nombre": "Producto Nuevo",
+  "descripcion": "Descripción detallada",
+  "precio": 299.99,
+  "categoria": "Electrónica"
+}
+
+Body para PUT (JSON):
+{
+  "precio": 399.99
+}
+
+
+6. FUNCIONES AVANZADAS
+----------------------
+
+# Buscar items
+http://localhost:3000/api/items?search=laptop
+
+# Ordenar por precio descendente
+http://localhost:3000/api/items?sortBy=precio&order=desc
+
+# Paginar resultados (página 1, 3 items por página)
+http://localhost:3000/api/items?page=1&limit=3
+
+# Combinar filtros
+http://localhost:3000/api/items?search=tecnología&sortBy=precio&order=asc&page=1&limit=5
+
+
+7. DATOS INICIALES INCLUIDOS
+----------------------------
+
+Al iniciar el servidor, se cargan automáticamente:
+
+1. Laptop HP Pavilion - $899.99 (Tecnología)
+2. Mouse Logitech - $99.99 (Accesorios)
+3. Teclado Mecánico - $149.99 (Accesorios)
+4. Monitor LG 27" - $399.99 (Tecnología)
+5. Audífonos Sony - $349.99 (Audio)
+
+
+8. AGREGAR/ELIMINAR DESDE CÓDIGO
+--------------------------------
+
+Edita el archivo bd/seed.js para:
+- Modificar los datos iniciales
+- Agregar más items al array datosIniciales
+- Cambiar precios, categorías, etc.
+
+Luego reinicia el servidor.
+
+
+9. ESTRUCTURA DE RESPUESTAS
+---------------------------
+
+Respuesta exitosa:
+{
+  "success": true,
+  "message": "Operación exitosa",
+  "data": { ... }
+}
+
+Respuesta de error:
+{
+  "success": false,
+  "error": "Mensaje de error",
+  "code": 400
+}
+
+
+10. CÓDIGOS DE ESTADO HTTP
+--------------------------
+
+200 - OK (operación exitosa)
+201 - Created (item creado)
+400 - Bad Request (datos inválidos)
+404 - Not Found (item no encontrado)
+500 - Internal Server Error (error del servidor)
+
+==============================================
